@@ -58,6 +58,9 @@ def run(args):
                 data, sender = sock.recvfrom(65535)
             except socket.timeout:
                 continue
+            except ConnectionResetError as exc:
+                print(f"{args.device} neighbor reported an unreachable UDP destination: {exc}")
+                continue
             try:
                 packet = decode_packet(data)
             except PacketError as exc:
